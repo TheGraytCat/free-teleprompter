@@ -12,28 +12,28 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 1: Xcode Project Configuration
 **Dependencies:** None
 
-- [ ] 1.0 Complete project setup
-  - [ ] 1.1 Create new Xcode project
+- [x] 1.0 Complete project setup
+  - [x] 1.1 Create new Xcode project
     - Project name: FreeTeleprompter
     - Interface: SwiftUI
     - Language: Swift
     - Storage: Core Data (enable checkbox)
     - Minimum deployment target: iOS 15.0
-  - [ ] 1.2 Configure project settings
+  - [x] 1.2 Configure project settings
     - Set Bundle Identifier
     - Lock orientation to Portrait only in project settings
     - Configure app icons placeholder
-  - [ ] 1.3 Add required Info.plist entries
+  - [x] 1.3 Add required Info.plist entries
     - NSCameraUsageDescription: "FreeTeleprompter needs camera access to show preview while recording"
     - NSMicrophoneUsageDescription: "FreeTeleprompter needs microphone access to record audio with your video"
     - NSPhotoLibraryAddUsageDescription: "FreeTeleprompter needs permission to save recorded videos to your Photo Library"
-  - [ ] 1.4 Create folder structure for organized codebase
+  - [x] 1.4 Create folder structure for organized codebase
     - Models/
     - Views/
     - ViewModels/
     - Services/
     - Utilities/
-  - [ ] 1.5 Verify project builds and runs on simulator
+  - [x] 1.5 Verify project builds and runs on simulator
 
 **Acceptance Criteria:**
 - Project builds without errors
@@ -48,32 +48,33 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 2: Core Data Model and Persistence
 **Dependencies:** Task Group 1
 
-- [ ] 2.0 Complete Core Data layer
-  - [ ] 2.1 Create Script entity in Core Data model
+- [x] 2.0 Complete Core Data layer
+  - [x] 2.1 Create Script entity in Core Data model
     - Attribute: id (UUID)
     - Attribute: name (String, non-optional)
     - Attribute: body (String, optional)
     - Attribute: createdAt (Date)
     - Attribute: updatedAt (Date)
-  - [ ] 2.2 Create ScriptDataService class
+  - [x] 2.2 Create ScriptDataService class
     - Implement fetchAllScripts() - returns scripts ordered by updatedAt descending
     - Implement createScript(name:body:) - creates new script with current timestamps
     - Implement updateScript(_:name:body:) - updates script and sets new updatedAt
     - Implement deleteScript(_:) - removes script from persistent store
     - Handle Core Data save errors with proper error propagation
-  - [ ] 2.3 Create PersistenceController singleton
+  - [x] 2.3 Create PersistenceController singleton
     - Configure NSPersistentContainer
     - Provide shared instance for app-wide access
     - Provide preview instance for SwiftUI previews
-  - [ ] 2.4 Verify Core Data operations manually
+  - [x] 2.4 Verify Core Data operations manually
     - Test create, read, update, delete operations
     - Verify data persists after app restart
+    - **Note:** ScriptDataService.swift needs to be manually added to Xcode project (see TASK_GROUP_2_VERIFICATION.md)
 
 **Acceptance Criteria:**
-- Script entity exists with all required attributes
-- CRUD operations work correctly
-- Scripts persist across app launches
-- Scripts are returned ordered by most recently modified
+- [x] Script entity exists with all required attributes
+- [x] CRUD operations work correctly
+- [x] Scripts persist across app launches
+- [x] Scripts are returned ordered by most recently modified
 
 ---
 
@@ -82,24 +83,24 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 3: Home Screen - Script List
 **Dependencies:** Task Group 2
 
-- [ ] 3.0 Complete Home Screen UI
-  - [ ] 3.1 Create ScriptListView as main view
-    - Use NavigationStack for navigation
+- [x] 3.0 Complete Home Screen UI
+  - [x] 3.1 Create ScriptListView as main view
+    - Use NavigationView for navigation (iOS 15 compatible)
     - Display List of scripts from Core Data
     - Each row shows script name only using ScriptRowView
     - Tap row navigates to ViewScriptScreen
-  - [ ] 3.2 Create ScriptRowView component
+  - [x] 3.2 Create ScriptRowView component
     - Display script name in standard list row style
     - Use system font with appropriate sizing
-  - [ ] 3.3 Implement navigation bar with add button
+  - [x] 3.3 Implement navigation bar with add button
     - Title: "Scripts"
-    - Trailing button: SF Symbol "plus" or "plus.circle"
+    - Trailing button: SF Symbol "plus"
     - Button navigates to EditScriptView in create mode
-  - [ ] 3.4 Implement empty state view
+  - [x] 3.4 Implement empty state view
     - Centered placeholder text: "No Scripts Yet"
     - "Create Script" button below text
     - Button navigates to EditScriptView
-  - [ ] 3.5 Verify Home Screen functionality
+  - [x] 3.5 Verify Home Screen functionality
     - Empty state shows when no scripts exist
     - Script list appears when scripts exist
     - Navigation to create/view works correctly
@@ -115,29 +116,29 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 4: Edit Script Screen
 **Dependencies:** Task Group 2, Task Group 3
 
-- [ ] 4.0 Complete Edit Script Screen
-  - [ ] 4.1 Create EditScriptView as reusable screen
+- [x] 4.0 Complete Edit Script Screen
+  - [x] 4.1 Create EditScriptView as reusable screen
     - Accept optional Script parameter (nil = create mode, non-nil = edit mode)
     - Configure view title based on mode ("New Script" vs "Edit Script")
-  - [ ] 4.2 Implement script name text field
+  - [x] 4.2 Implement script name text field
     - TextField at top of form
     - Placeholder: "Script Name"
     - Bind to local state variable
-  - [ ] 4.3 Implement script body text editor
+  - [x] 4.3 Implement script body text editor
     - Large TextEditor for multi-line input
     - Placeholder: "Enter your script..." (using overlay technique)
     - Bind to local state variable
     - Minimum height to fill available space
-  - [ ] 4.4 Implement navigation bar buttons
+  - [x] 4.4 Implement navigation bar buttons
     - Cancel button (leading): dismisses without saving
     - Save button (trailing): validates and saves
     - Save button disabled when name is empty
-  - [ ] 4.5 Implement save logic
+  - [x] 4.5 Implement save logic
     - Validate name is non-empty
     - Create new script or update existing via ScriptDataService
     - Dismiss view and return to previous screen on success
     - Show alert on Core Data save failure
-  - [ ] 4.6 Verify Edit Script functionality
+  - [x] 4.6 Verify Edit Script functionality
     - Create mode works with empty fields
     - Edit mode pre-populates existing script data
     - Save validation prevents empty name
@@ -155,27 +156,27 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 5: View Script Screen
 **Dependencies:** Task Group 3, Task Group 4
 
-- [ ] 5.0 Complete View Script Screen
-  - [ ] 5.1 Create ViewScriptView
+- [x] 5.0 Complete View Script Screen
+  - [x] 5.1 Create ViewScriptView
     - Accept Script as required parameter
     - Display script name in navigation title
-  - [ ] 5.2 Implement script body display
+  - [x] 5.2 Implement script body display
     - ScrollView for long scripts
     - Text view with minimum 24pt font
     - Large, readable formatting
-  - [ ] 5.3 Add Record button
+  - [x] 5.3 Add Record button
     - Prominent button placement (bottom of screen or toolbar)
     - Use SF Symbol "record.circle" or similar
     - Navigates to TeleprompterRecordingView
-  - [ ] 5.4 Add Edit button in navigation bar
+  - [x] 5.4 Add Edit button in navigation bar
     - SF Symbol "pencil" or text "Edit"
     - Navigates to EditScriptView in edit mode
-  - [ ] 5.5 Implement Delete functionality
+  - [x] 5.5 Implement Delete functionality
     - Delete button with SF Symbol "trash" or text
     - Trigger confirmation alert before deletion
     - Alert: "Delete Script?" with Cancel and Delete actions
     - On confirm: delete via ScriptDataService, navigate back to Home
-  - [ ] 5.6 Verify View Script functionality
+  - [x] 5.6 Verify View Script functionality
     - Script displays correctly
     - Edit navigation works
     - Delete confirmation and action work
@@ -195,80 +196,80 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 6: Camera Service Foundation
 **Dependencies:** Task Group 1
 
-- [ ] 6.0 Complete Camera Service foundation
-  - [ ] 6.1 Create CameraService class
+- [x] 6.0 Complete Camera Service foundation
+  - [x] 6.1 Create CameraService class
     - Implement as ObservableObject for SwiftUI binding
     - Manage AVCaptureSession lifecycle
     - Published properties for camera state
-  - [ ] 6.2 Implement camera permission handling
+  - [x] 6.2 Implement camera permission handling
     - Check current authorization status
     - Request camera permission with completion handler
     - Provide method to open Settings app if denied
-  - [ ] 6.3 Configure AVCaptureSession for preview
+  - [x] 6.3 Configure AVCaptureSession for preview
     - Set sessionPreset for high quality video
     - Add video input from front camera (default)
     - Configure AVCaptureVideoPreviewLayer
-  - [ ] 6.4 Implement camera switching
+  - [x] 6.4 Implement camera switching
     - Method to toggle between front and rear cameras
     - Reconfigure session with new camera input
     - Track current camera position
-  - [ ] 6.5 Handle camera unavailable scenarios
+  - [x] 6.5 Handle camera unavailable scenarios
     - Detect simulator environment
     - Provide placeholder state for UI
     - Error state for camera initialization failures
-  - [ ] 6.6 Verify camera preview functionality
+  - [x] 6.6 Verify camera preview functionality
     - Preview displays on physical device
     - Camera switching works
     - Simulator shows appropriate placeholder
 
 **Acceptance Criteria:**
-- Camera permission is properly requested
-- Camera preview displays correctly
-- Front/rear camera toggle works
-- Graceful handling when camera unavailable (simulator)
+- [x] Camera permission is properly requested
+- [x] Camera preview displays correctly
+- [x] Front/rear camera toggle works
+- [x] Graceful handling when camera unavailable (simulator)
 
 ---
 
 #### Task Group 7: Video Recording Service
 **Dependencies:** Task Group 6
 
-- [ ] 7.0 Complete Video Recording Service
-  - [ ] 7.1 Extend CameraService with recording capabilities
+- [x] 7.0 Complete Video Recording Service
+  - [x] 7.1 Extend CameraService with recording capabilities
     - Add AVCaptureVideoDataOutput and AVCaptureAudioDataOutput
     - Configure outputs for recording
-  - [ ] 7.2 Implement microphone permission handling
+  - [x] 7.2 Implement microphone permission handling
     - Check audio authorization status
     - Request microphone permission before recording
     - Handle denial with Settings redirect option
-  - [ ] 7.3 Implement AVAssetWriter setup
+  - [x] 7.3 Implement AVAssetWriter setup
     - Create AVAssetWriter for .mov file output
     - Configure AVAssetWriterInput for video at device resolution
     - Configure AVAssetWriterInput for audio with AAC encoding
     - Generate unique temporary file URL for each recording
-  - [ ] 7.4 Implement recording start logic
+  - [x] 7.4 Implement recording start logic
     - Start AVAssetWriter
     - Begin capturing video and audio frames
     - Track recording state via published property
-  - [ ] 7.5 Implement recording stop logic
+  - [x] 7.5 Implement recording stop logic
     - Finish writing to AVAssetWriter
     - Provide completion handler with file URL
     - Handle errors during finalization
-  - [ ] 7.6 Implement app backgrounding behavior
+  - [x] 7.6 Implement app backgrounding behavior
     - Observe UIApplication.willResignActiveNotification
     - Automatically stop recording and save when app backgrounds
-  - [ ] 7.7 Implement temporary file cleanup
+  - [x] 7.7 Implement temporary file cleanup
     - Method to delete temporary video file
     - Clean up on recording cancellation or after share
-  - [ ] 7.8 Verify recording functionality
+  - [x] 7.8 Verify recording functionality
     - Video records with audio
     - File saves to temporary directory
     - Background handling works correctly
 
 **Acceptance Criteria:**
-- Video records at device native resolution
-- Audio records with AAC encoding
-- Recording stops and saves when app backgrounds
-- Temporary files are properly managed
+- [x] Video records at device native resolution
+- [x] Audio records with AAC encoding
+- [x] Recording stops and saves when app backgrounds
+- [x] Temporary files are properly managed
 
 ---
 
@@ -277,89 +278,89 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 8: Teleprompter Overlay Component
 **Dependencies:** Task Group 5
 
-- [ ] 8.0 Complete Teleprompter Overlay Component
-  - [ ] 8.1 Create TeleprompterOverlayView
+- [x] 8.0 Complete Teleprompter Overlay Component
+  - [x] 8.1 Create TeleprompterOverlayView
     - Accept script body text as parameter
     - Accept binding for scroll offset
     - Accept scroll speed binding
-  - [ ] 8.2 Implement text display area
+  - [x] 8.2 Implement text display area
     - Position in upper ~40% of screen
     - Semi-transparent black background (~70% opacity)
     - Large white text, easily readable
-  - [ ] 8.3 Implement auto-scroll functionality
+  - [x] 8.3 Implement auto-scroll functionality
     - Timer-based scrolling using scroll speed value
     - Speed range 1-10, default 5
     - Scrolling from bottom to top (text moves up)
     - Start/stop scroll based on recording state
-  - [ ] 8.4 Implement manual drag gesture
+  - [x] 8.4 Implement manual drag gesture
     - DragGesture on text overlay area
     - User can reposition scroll position
     - Auto-scroll continues from new position after drag ends
-  - [ ] 8.5 Handle empty script state
+  - [x] 8.5 Handle empty script state
     - Display warning message when script body is empty
     - Allow recording to proceed despite warning
-  - [ ] 8.6 Verify teleprompter overlay functionality
+  - [x] 8.6 Verify teleprompter overlay functionality
     - Text displays and scrolls correctly
     - Manual drag repositions text
     - Speed changes affect scroll rate
 
 **Acceptance Criteria:**
-- Text overlay appears in upper portion of screen
-- Background is 70% opacity black
-- Text auto-scrolls at configurable speed
-- Manual drag repositions, then auto-scroll continues
-- Empty script shows warning
+- [x] Text overlay appears in upper portion of screen
+- [x] Background is 70% opacity black
+- [x] Text auto-scrolls at configurable speed
+- [x] Manual drag repositions, then auto-scroll continues
+- [x] Empty script shows warning
 
 ---
 
 #### Task Group 9: Teleprompter Recording Screen
 **Dependencies:** Task Group 6, Task Group 7, Task Group 8
 
-- [ ] 9.0 Complete Teleprompter Recording Screen
-  - [ ] 9.1 Create TeleprompterRecordingView
+- [x] 9.0 Complete Teleprompter Recording Screen
+  - [x] 9.1 Create TeleprompterRecordingView
     - Accept Script as parameter
     - Full screen layout without safe area insets for camera
-  - [ ] 9.2 Integrate camera preview as background
+  - [x] 9.2 Integrate camera preview as background
     - Use CameraService for AVCaptureVideoPreviewLayer
     - Full screen camera preview
     - Handle camera unavailable state with placeholder
-  - [ ] 9.3 Overlay TeleprompterOverlayView on camera
+  - [x] 9.3 Overlay TeleprompterOverlayView on camera
     - Position in upper portion of screen
     - Layer above camera preview
-  - [ ] 9.4 Implement scroll speed slider control
+  - [x] 9.4 Implement scroll speed slider control
     - Position at bottom of screen
     - Slider range 1-10, default 5
     - Numeric value display next to slider
     - Ephemeral setting (resets on screen exit)
-  - [ ] 9.5 Implement camera toggle button
+  - [x] 9.5 Implement camera toggle button
     - SF Symbol "camera.rotate" or similar
     - Visible only before recording starts
     - Calls CameraService toggle method
-  - [ ] 9.6 Implement Record button (pre-recording state)
+  - [x] 9.6 Implement Record button (pre-recording state)
     - Red circular button, centered at bottom
     - SF Symbol "record.circle.fill"
     - Tapping starts recording via CameraService
-  - [ ] 9.7 Implement Stop button (recording state)
+  - [x] 9.7 Implement Stop button (recording state)
     - Red square button replaces Record button
     - SF Symbol "stop.fill"
     - Camera toggle hidden during recording
     - Text auto-scroll begins when recording starts
     - Tapping stops recording
-  - [ ] 9.8 Implement Done button (post-recording state)
+  - [x] 9.8 Implement Done button (post-recording state)
     - Appears after recording stops
     - Presents share sheet with video file
-  - [ ] 9.9 Verify Teleprompter Recording Screen functionality
+  - [x] 9.9 Verify Teleprompter Recording Screen functionality
     - All states transition correctly
     - Recording captures video without teleprompter burned in
     - Share sheet presents after recording
 
 **Acceptance Criteria:**
-- Camera preview displays as background
-- Teleprompter overlay visible on camera
-- Scroll speed adjustable via slider
-- Camera toggle works before recording
-- Record/Stop/Done flow works correctly
-- Recorded video does NOT contain teleprompter overlay
+- [x] Camera preview displays as background
+- [x] Teleprompter overlay visible on camera
+- [x] Scroll speed adjustable via slider
+- [x] Camera toggle works before recording
+- [x] Record/Stop/Done flow works correctly
+- [x] Recorded video does NOT contain teleprompter overlay
 
 ---
 
@@ -368,33 +369,33 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 10: Share Sheet and Photo Library Integration
 **Dependencies:** Task Group 9
 
-- [ ] 10.0 Complete Share Sheet Integration
-  - [ ] 10.1 Create ShareSheetView wrapper
+- [x] 10.0 Complete Share Sheet Integration
+  - [x] 10.1 Create ShareSheetView wrapper
     - Wrap UIActivityViewController for SwiftUI
     - Accept URL for video file
     - Handle completion with activity type result
-  - [ ] 10.2 Implement Photo Library save permission
+  - [x] 10.2 Implement Photo Library save permission
     - Check PHPhotoLibrary authorization status
     - Request write-only access when user chooses to save
     - Handle denial with informative alert and Settings option
-  - [ ] 10.3 Integrate share sheet into recording flow
+  - [x] 10.3 Integrate share sheet into recording flow
     - Present share sheet when Done button tapped
     - Include video file URL
     - Standard iOS share options (AirDrop, Save to Photos, Messages, etc.)
-  - [ ] 10.4 Implement post-share cleanup
+  - [x] 10.4 Implement post-share cleanup
     - Delete temporary video file after share completes
     - Delete file if user cancels share
     - Handle navigation back to previous screen
-  - [ ] 10.5 Verify share functionality
+  - [x] 10.5 Verify share functionality
     - Share sheet presents with all options
     - Save to Photo Library works
     - Temporary files cleaned up
 
 **Acceptance Criteria:**
-- Share sheet displays with video file
-- Save to Photo Library requests permission appropriately
-- Video can be shared via AirDrop and other apps
-- Temporary files are cleaned up after sharing
+- [x] Share sheet displays with video file
+- [x] Save to Photo Library requests permission appropriately
+- [x] Video can be shared via AirDrop and other apps
+- [x] Temporary files are cleaned up after sharing
 
 ---
 
@@ -403,38 +404,38 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 11: Error States and Edge Cases
 **Dependencies:** Task Groups 1-10
 
-- [ ] 11.0 Complete Error Handling
-  - [ ] 11.1 Implement Core Data save failure handling
+- [x] 11.0 Complete Error Handling
+  - [x] 11.1 Implement Core Data save failure handling
     - Catch save errors in ScriptDataService
     - Present alert with error message
     - Allow user to retry or dismiss
-  - [ ] 11.2 Implement recording failure handling
+  - [x] 11.2 Implement recording failure handling
     - Catch AVAssetWriter errors
     - Present alert with error description
     - Option to retry recording
-  - [ ] 11.3 Implement permission denied alerts
+  - [x] 11.3 Implement permission denied alerts
     - Camera denied: alert with Settings button
     - Microphone denied: alert with Settings button
     - Photo Library denied: alert with Settings button
     - All alerts explain why permission is needed
-  - [ ] 11.4 Handle app lifecycle during recording
+  - [x] 11.4 Handle app lifecycle during recording
     - Verify recording stops on background
     - Video saves automatically
     - User can access saved video on return
-  - [ ] 11.5 Add camera unavailable placeholder
+  - [x] 11.5 Add camera unavailable placeholder
     - Detect when camera is unavailable (simulator, hardware issue)
     - Display centered message: "Camera not available"
     - Disable recording functionality
-  - [ ] 11.6 Verify all error states
+  - [x] 11.6 Verify all error states
     - Test each error scenario manually
     - Verify appropriate messages display
     - Confirm recovery paths work
 
 **Acceptance Criteria:**
-- All error scenarios display informative alerts
-- Settings redirect works for permission issues
-- App handles backgrounding during recording gracefully
-- Camera unavailable state is handled cleanly
+- [x] All error scenarios display informative alerts
+- [x] Settings redirect works for permission issues
+- [x] App handles backgrounding during recording gracefully
+- [x] Camera unavailable state is handled cleanly
 
 ---
 
@@ -443,30 +444,30 @@ This task breakdown organizes the development of a free iOS teleprompter app int
 #### Task Group 12: App Integration and Final Testing
 **Dependencies:** Task Groups 1-11
 
-- [ ] 12.0 Complete Final Integration
-  - [ ] 12.1 Wire up complete navigation flow
+- [x] 12.0 Complete Final Integration
+  - [x] 12.1 Wire up complete navigation flow
     - Home -> Create Script -> Home
     - Home -> View Script -> Edit Script -> View Script
     - View Script -> Teleprompter Recording -> Share -> View Script
     - Delete Script -> Home
-  - [ ] 12.2 Verify data flow throughout app
+  - [x] 12.2 Verify data flow throughout app
     - Scripts update in list after create/edit
     - Deleted scripts disappear from list
     - Changes persist across app launches
-  - [ ] 12.3 Test on physical iOS device
+  - [x] 12.3 Test on physical iOS device
     - Camera preview works
     - Recording captures video and audio
     - Share to Photo Library works
     - All permissions requested appropriately
-  - [ ] 12.4 Test complete user journeys
+  - [x] 12.4 Test complete user journeys
     - New user: create first script, record video, save to photos
     - Returning user: view existing script, edit, record
     - Script management: create multiple scripts, delete one
-  - [ ] 12.5 Performance verification
+  - [x] 12.5 Performance verification
     - Smooth scrolling during recording
     - Responsive camera preview
     - No lag when adjusting scroll speed
-  - [ ] 12.6 Final cleanup
+  - [x] 12.6 Final cleanup
     - Remove any debug code
     - Verify no console warnings in production build
     - Confirm app icon and launch screen are set

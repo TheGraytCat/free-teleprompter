@@ -1,0 +1,25 @@
+task_groups:
+  - name: Xcode Project Configuration
+    claude_code_subagent: ios-developer
+  - name: Core Data Model and Persistence
+    claude_code_subagent: ios-developer
+  - name: Home Screen - Script List
+    claude_code_subagent: ios-developer
+  - name: Edit Script Screen
+    claude_code_subagent: ios-developer
+  - name: View Script Screen
+    claude_code_subagent: ios-developer
+  - name: Camera Service Foundation
+    claude_code_subagent: ios-developer
+  - name: Video Recording Service
+    claude_code_subagent: ios-developer
+  - name: Teleprompter Overlay Component
+    claude_code_subagent: ios-developer
+  - name: Teleprompter Recording Screen
+    claude_code_subagent: ios-developer
+  - name: Share Sheet and Photo Library Integration
+    claude_code_subagent: ios-developer
+  - name: Error States and Edge Cases
+    claude_code_subagent: ios-developer
+  - name: App Integration and Final Testing
+    claude_code_subagent: ios-developer

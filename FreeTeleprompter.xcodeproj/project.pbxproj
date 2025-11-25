@@ -1,0 +1,460 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		040B07AC7CD74D9E /* ShareSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 906F908656204D9E /* ShareSheetView.swift */; };
+		819751EB15A3001437840974 /* TeleprompterRecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CEAC2F8C35049E27B7BC7B67 /* TeleprompterRecordingView.swift */; };
+		9688CF64107E4ABDB27A65A2 /* TeleprompterOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 902933E0898D42B48CA45A59 /* TeleprompterOverlayView.swift */; };
+		A1000001 /* FreeTeleprompterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000002 /* FreeTeleprompterApp.swift */; };
+		A1000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000004 /* ContentView.swift */; };
+		A1000005 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1000006 /* Assets.xcassets */; };
+		A1000007 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000008 /* Persistence.swift */; };
+		A1000009 /* FreeTeleprompter.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = A100000A /* FreeTeleprompter.xcdatamodeld */; };
+		A1000021 /* ScriptListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000022 /* ScriptListView.swift */; };
+		A1000023 /* ScriptRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000024 /* ScriptRowView.swift */; };
+		A1000025 /* EditScriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000026 /* EditScriptView.swift */; };
+		A1000027 /* ViewScriptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000028 /* ViewScriptView.swift */; };
+		CF37350E0985446EA7AA4BB4 /* CameraService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40B7DACF3F944325B703ED53 /* CameraService.swift */; };
+		E7E5FDCB47DB4FE393D41F7F /* CameraPreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B14883C6BE4D3C87CA8871 /* CameraPreviewView.swift */; };
+		SBFBA5E2 /* ScriptDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = SD8F1969 /* ScriptDataService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		40B7DACF3F944325B703ED53 /* CameraService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraService.swift; sourceTree = "<group>"; };
+		902933E0898D42B48CA45A59 /* TeleprompterOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeleprompterOverlayView.swift; sourceTree = "<group>"; };
+		906F908656204D9E /* ShareSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheetView.swift; sourceTree = "<group>"; };
+		A1000002 /* FreeTeleprompterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeTeleprompterApp.swift; sourceTree = "<group>"; };
+		A1000004 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1000008 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		A100000B /* FreeTeleprompter.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FreeTeleprompter.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A100000C /* FreeTeleprompter.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = FreeTeleprompter.xcdatamodel; sourceTree = "<group>"; };
+		A100000D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000022 /* ScriptListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptListView.swift; sourceTree = "<group>"; };
+		A1000024 /* ScriptRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScriptRowView.swift; sourceTree = "<group>"; };
+		A1000026 /* EditScriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditScriptView.swift; sourceTree = "<group>"; };
+		A1000028 /* ViewScriptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewScriptView.swift; sourceTree = "<group>"; };
+		CEAC2F8C35049E27B7BC7B67 /* TeleprompterRecordingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TeleprompterRecordingView.swift; sourceTree = "<group>"; };
+		F2B14883C6BE4D3C87CA8871 /* CameraPreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPreviewView.swift; sourceTree = "<group>"; };
+		SD8F1969 /* ScriptDataService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScriptDataService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A100000E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		43B4AE44638BD754465638F2 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Utilities;
+			path = FreeTeleprompter/Utilities;
+			sourceTree = "<group>";
+		};
+		A100000F = {
+			isa = PBXGroup;
+			children = (
+				A1000010 /* FreeTeleprompter */,
+				A1000011 /* Products */,
+				F5373703B1EFECC90619C2FC /* Services */,
+				43B4AE44638BD754465638F2 /* Utilities */,
+			);
+			sourceTree = "<group>";
+		};
+		A1000010 /* FreeTeleprompter */ = {
+			isa = PBXGroup;
+			children = (
+				A1000002 /* FreeTeleprompterApp.swift */,
+				A1000004 /* ContentView.swift */,
+				A1000008 /* Persistence.swift */,
+				A100000A /* FreeTeleprompter.xcdatamodeld */,
+				A1000012 /* Models */,
+				A1000013 /* Views */,
+				A1000014 /* ViewModels */,
+				A1000015 /* Services */,
+				A1000016 /* Utilities */,
+				A1000006 /* Assets.xcassets */,
+				A100000D /* Info.plist */,
+			);
+			path = FreeTeleprompter;
+			sourceTree = "<group>";
+		};
+		A1000011 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A100000B /* FreeTeleprompter.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1000012 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A1000013 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F2B14883C6BE4D3C87CA8871 /* CameraPreviewView.swift */,
+				A1000022 /* ScriptListView.swift */,
+				A1000024 /* ScriptRowView.swift */,
+				A1000026 /* EditScriptView.swift */,
+				A1000028 /* ViewScriptView.swift */,
+				CEAC2F8C35049E27B7BC7B67 /* TeleprompterRecordingView.swift */,
+				902933E0898D42B48CA45A59 /* TeleprompterOverlayView.swift */,
+				906F908656204D9E /* ShareSheetView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		A1000014 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		A1000015 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				40B7DACF3F944325B703ED53 /* CameraService.swift */,
+				SD8F1969 /* ScriptDataService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A1000016 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		F5373703B1EFECC90619C2FC /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Services;
+			path = FreeTeleprompter/Services;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1000017 /* FreeTeleprompter */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000018 /* Build configuration list for PBXNativeTarget "FreeTeleprompter" */;
+			buildPhases = (
+				A1000019 /* Sources */,
+				A100000E /* Frameworks */,
+				A100001A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FreeTeleprompter;
+			productName = FreeTeleprompter;
+			productReference = A100000B /* FreeTeleprompter.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A100001B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A1000017 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A100001C /* Build configuration list for PBXProject "FreeTeleprompter" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A100000F;
+			productRefGroup = A1000011 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1000017 /* FreeTeleprompter */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A100001A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000005 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1000019 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				SBFBA5E2 /* ScriptDataService.swift in Sources */,
+				A1000007 /* Persistence.swift in Sources */,
+				A1000003 /* ContentView.swift in Sources */,
+				A1000001 /* FreeTeleprompterApp.swift in Sources */,
+				A1000009 /* FreeTeleprompter.xcdatamodeld in Sources */,
+				A1000021 /* ScriptListView.swift in Sources */,
+				A1000023 /* ScriptRowView.swift in Sources */,
+				A1000025 /* EditScriptView.swift in Sources */,
+				A1000027 /* ViewScriptView.swift in Sources */,
+				819751EB15A3001437840974 /* TeleprompterRecordingView.swift in Sources */,
+				9688CF64107E4ABDB27A65A2 /* TeleprompterOverlayView.swift in Sources */,
+				CF37350E0985446EA7AA4BB4 /* CameraService.swift in Sources */,
+				E7E5FDCB47DB4FE393D41F7F /* CameraPreviewView.swift in Sources */,
+				040B07AC7CD74D9E /* ShareSheetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A100001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A100001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A100001F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 42968AM83D;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FreeTeleprompter/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freeteleprompter.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1000020 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = 42968AM83D;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = FreeTeleprompter/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.freeteleprompter.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1000018 /* Build configuration list for PBXNativeTarget "FreeTeleprompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A100001F /* Debug */,
+				A1000020 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A100001C /* Build configuration list for PBXProject "FreeTeleprompter" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A100001D /* Debug */,
+				A100001E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		A100000A /* FreeTeleprompter.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				A100000C /* FreeTeleprompter.xcdatamodel */,
+			);
+			currentVersion = A100000C /* FreeTeleprompter.xcdatamodel */;
+			path = FreeTeleprompter.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = A100001B /* Project object */;
+}
